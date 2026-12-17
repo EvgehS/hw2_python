@@ -1,0 +1,12 @@
+services:
+  api:
+    build:
+      context: .
+      dockerfile: .Dockerfile
+    ports:
+      - "127.0.0.1:8000:8000"
+    volumes:
+      - ./data:/app/data
+    environment:
+      ALICE_PASSWORD: ${ALICE_PASSWORD:?Set ALICE_PASSWORD}
+      BOB_PASSWORD: ${BOB_PASSWORD:?Set BOB_PASSWORD}
